@@ -1,0 +1,6 @@
+- Next.js App Router (not Pages)
+- Konva.js for all canvas operations — do not use raw Canvas API
+- Tailwind only — no inline styles, no CSS modules
+- TypeScript strict mode — no `any`, no untyped props
+- Node/Express backend — API routes in Next.js only for BFF layer
+- SQLlite for client side storage
