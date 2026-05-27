@@ -1,0 +1,306 @@
+import type { FieldOption, HierarchicalFieldOption } from '../types';
+
+export const businessIndustries: readonly FieldOption[] = [
+  { value: 'hospitality', label: 'Hospitality' },
+  { value: 'real-estate', label: 'Real Estate' },
+  { value: 'healthcare', label: 'Healthcare' },
+  { value: 'technology', label: 'Technology' },
+  { value: 'fashion', label: 'Fashion & Apparel' },
+  { value: 'food-beverage', label: 'Food & Beverage' },
+  { value: 'education', label: 'Education' },
+  { value: 'finance', label: 'Finance' },
+  { value: 'entertainment', label: 'Entertainment' },
+  { value: 'fitness', label: 'Fitness & Wellness' },
+  { value: 'beauty', label: 'Beauty & Cosmetics' },
+  { value: 'automotive', label: 'Automotive' },
+  { value: 'retail', label: 'Retail' },
+  { value: 'non-profit', label: 'Non-Profit' },
+  { value: 'sports', label: 'Sports' },
+];
+
+export const businessTypes: readonly HierarchicalFieldOption[] = [
+  // Hospitality
+  { value: 'cafe', label: 'Cafe', parent: 'hospitality' },
+  { value: 'coffee-shop', label: 'Coffee Shop', parent: 'hospitality' },
+  { value: 'restaurant', label: 'Restaurant', parent: 'hospitality' },
+  { value: 'bar', label: 'Bar', parent: 'hospitality' },
+  { value: 'hotel', label: 'Hotel', parent: 'hospitality' },
+  { value: 'boutique-hotel', label: 'Boutique Hotel', parent: 'hospitality' },
+  { value: 'hostel', label: 'Hostel', parent: 'hospitality' },
+  // Real Estate
+  { value: 'residential-agency', label: 'Residential Agency', parent: 'real-estate' },
+  { value: 'commercial-agency', label: 'Commercial Agency', parent: 'real-estate' },
+  { value: 'property-developer', label: 'Property Developer', parent: 'real-estate' },
+  { value: 'interior-design-studio', label: 'Interior Design Studio', parent: 'real-estate' },
+  // Healthcare
+  { value: 'general-practice', label: 'General Practice', parent: 'healthcare' },
+  { value: 'dental-clinic', label: 'Dental Clinic', parent: 'healthcare' },
+  { value: 'specialist-clinic', label: 'Specialist Clinic', parent: 'healthcare' },
+  { value: 'pharmacy', label: 'Pharmacy', parent: 'healthcare' },
+  { value: 'physiotherapy', label: 'Physiotherapy', parent: 'healthcare' },
+  { value: 'mental-health-clinic', label: 'Mental Health Clinic', parent: 'healthcare' },
+  // Technology
+  { value: 'saas', label: 'SaaS', parent: 'technology' },
+  { value: 'mobile-app', label: 'Mobile App', parent: 'technology' },
+  { value: 'ai-startup', label: 'AI Startup', parent: 'technology' },
+  { value: 'digital-agency', label: 'Digital Agency', parent: 'technology' },
+  { value: 'tech-consulting', label: 'Tech Consulting', parent: 'technology' },
+  // Fashion
+  { value: 'streetwear', label: 'Streetwear Brand', parent: 'fashion' },
+  { value: 'luxury-fashion', label: 'Luxury Brand', parent: 'fashion' },
+  { value: 'sustainable-fashion', label: 'Sustainable Brand', parent: 'fashion' },
+  { value: 'activewear', label: 'Activewear', parent: 'fashion' },
+  { value: 'accessories-brand', label: 'Accessories Brand', parent: 'fashion' },
+  // Food & Beverage
+  { value: 'bakery', label: 'Bakery', parent: 'food-beverage' },
+  { value: 'brewery', label: 'Brewery', parent: 'food-beverage' },
+  { value: 'winery', label: 'Winery', parent: 'food-beverage' },
+  { value: 'juice-bar', label: 'Juice Bar', parent: 'food-beverage' },
+  { value: 'food-truck', label: 'Food Truck', parent: 'food-beverage' },
+  { value: 'meal-kit', label: 'Meal Kit Service', parent: 'food-beverage' },
+  // Education
+  { value: 'university', label: 'University', parent: 'education' },
+  { value: 'private-school', label: 'Private School', parent: 'education' },
+  { value: 'online-learning', label: 'Online Learning Platform', parent: 'education' },
+  { value: 'tutoring', label: 'Tutoring Service', parent: 'education' },
+  { value: 'coding-bootcamp', label: 'Coding Bootcamp', parent: 'education' },
+  // Finance
+  { value: 'bank', label: 'Bank', parent: 'finance' },
+  { value: 'investment-firm', label: 'Investment Firm', parent: 'finance' },
+  { value: 'insurance', label: 'Insurance', parent: 'finance' },
+  { value: 'fintech-startup', label: 'Fintech Startup', parent: 'finance' },
+  { value: 'accounting-firm', label: 'Accounting Firm', parent: 'finance' },
+  // Entertainment
+  { value: 'film-studio', label: 'Film Studio', parent: 'entertainment' },
+  { value: 'music-label', label: 'Music Label', parent: 'entertainment' },
+  { value: 'podcast-network', label: 'Podcast Network', parent: 'entertainment' },
+  { value: 'gaming-studio', label: 'Gaming Studio', parent: 'entertainment' },
+  { value: 'events-company', label: 'Events Company', parent: 'entertainment' },
+  // Fitness
+  { value: 'gym', label: 'Gym', parent: 'fitness' },
+  { value: 'yoga-studio', label: 'Yoga Studio', parent: 'fitness' },
+  { value: 'personal-training', label: 'Personal Training', parent: 'fitness' },
+  { value: 'pilates-studio', label: 'Pilates Studio', parent: 'fitness' },
+  { value: 'sports-club', label: 'Sports Club', parent: 'fitness' },
+  // Beauty
+  { value: 'salon', label: 'Salon', parent: 'beauty' },
+  { value: 'spa', label: 'Spa', parent: 'beauty' },
+  { value: 'skincare-brand', label: 'Skincare Brand', parent: 'beauty' },
+  { value: 'makeup-brand', label: 'Makeup Brand', parent: 'beauty' },
+  { value: 'barbershop', label: 'Barbershop', parent: 'beauty' },
+  // Automotive
+  { value: 'dealership', label: 'Dealership', parent: 'automotive' },
+  { value: 'repair-shop', label: 'Repair Shop', parent: 'automotive' },
+  { value: 'car-rental', label: 'Car Rental', parent: 'automotive' },
+  { value: 'ev-brand', label: 'EV Brand', parent: 'automotive' },
+  { value: 'auto-accessories', label: 'Auto Accessories', parent: 'automotive' },
+  // Retail
+  { value: 'bookshop', label: 'Bookshop', parent: 'retail' },
+  { value: 'concept-store', label: 'Concept Store', parent: 'retail' },
+  { value: 'online-boutique', label: 'Online Boutique', parent: 'retail' },
+  { value: 'homeware-store', label: 'Homeware Store', parent: 'retail' },
+  { value: 'artisan-market', label: 'Artisan Market', parent: 'retail' },
+  // Non-Profit
+  { value: 'environmental-ngo', label: 'Environmental NGO', parent: 'non-profit' },
+  { value: 'community-foundation', label: 'Community Foundation', parent: 'non-profit' },
+  { value: 'health-charity', label: 'Health Charity', parent: 'non-profit' },
+  { value: 'arts-organisation', label: 'Arts Organisation', parent: 'non-profit' },
+  // Sports
+  { value: 'sports-team', label: 'Sports Team', parent: 'sports' },
+  { value: 'sporting-goods', label: 'Sporting Goods Brand', parent: 'sports' },
+  { value: 'esports-team', label: 'Esports Team', parent: 'sports' },
+  { value: 'coaching-academy', label: 'Coaching Academy', parent: 'sports' },
+];
+
+export const countries: readonly FieldOption[] = [
+  { value: 'australia', label: 'Australia' },
+  { value: 'argentina', label: 'Argentina' },
+  { value: 'brazil', label: 'Brazil' },
+  { value: 'canada', label: 'Canada' },
+  { value: 'china', label: 'China' },
+  { value: 'france', label: 'France' },
+  { value: 'germany', label: 'Germany' },
+  { value: 'india', label: 'India' },
+  { value: 'italy', label: 'Italy' },
+  { value: 'japan', label: 'Japan' },
+  { value: 'mexico', label: 'Mexico' },
+  { value: 'netherlands', label: 'Netherlands' },
+  { value: 'nigeria', label: 'Nigeria' },
+  { value: 'portugal', label: 'Portugal' },
+  { value: 'south-korea', label: 'South Korea' },
+  { value: 'spain', label: 'Spain' },
+  { value: 'sweden', label: 'Sweden' },
+  { value: 'uae', label: 'United Arab Emirates' },
+  { value: 'uk', label: 'United Kingdom' },
+  { value: 'usa', label: 'United States' },
+];
+
+export const cities: readonly HierarchicalFieldOption[] = [
+  // Australia
+  { value: 'sydney', label: 'Sydney', parent: 'australia' },
+  { value: 'melbourne', label: 'Melbourne', parent: 'australia' },
+  { value: 'brisbane', label: 'Brisbane', parent: 'australia' },
+  // Argentina
+  { value: 'buenos-aires', label: 'Buenos Aires', parent: 'argentina' },
+  { value: 'cordoba', label: 'Córdoba', parent: 'argentina' },
+  { value: 'rosario', label: 'Rosario', parent: 'argentina' },
+  // Brazil
+  { value: 'sao-paulo', label: 'São Paulo', parent: 'brazil' },
+  { value: 'rio-de-janeiro', label: 'Rio de Janeiro', parent: 'brazil' },
+  { value: 'belo-horizonte', label: 'Belo Horizonte', parent: 'brazil' },
+  // Canada
+  { value: 'toronto', label: 'Toronto', parent: 'canada' },
+  { value: 'vancouver', label: 'Vancouver', parent: 'canada' },
+  { value: 'montreal', label: 'Montreal', parent: 'canada' },
+  // China
+  { value: 'shanghai', label: 'Shanghai', parent: 'china' },
+  { value: 'beijing', label: 'Beijing', parent: 'china' },
+  { value: 'shenzhen', label: 'Shenzhen', parent: 'china' },
+  // France
+  { value: 'paris', label: 'Paris', parent: 'france' },
+  { value: 'lyon', label: 'Lyon', parent: 'france' },
+  { value: 'marseille', label: 'Marseille', parent: 'france' },
+  // Germany
+  { value: 'berlin', label: 'Berlin', parent: 'germany' },
+  { value: 'munich', label: 'Munich', parent: 'germany' },
+  { value: 'hamburg', label: 'Hamburg', parent: 'germany' },
+  // India
+  { value: 'mumbai', label: 'Mumbai', parent: 'india' },
+  { value: 'delhi', label: 'Delhi', parent: 'india' },
+  { value: 'bangalore', label: 'Bangalore', parent: 'india' },
+  // Italy
+  { value: 'rome', label: 'Rome', parent: 'italy' },
+  { value: 'milan', label: 'Milan', parent: 'italy' },
+  { value: 'florence', label: 'Florence', parent: 'italy' },
+  // Japan
+  { value: 'tokyo', label: 'Tokyo', parent: 'japan' },
+  { value: 'osaka', label: 'Osaka', parent: 'japan' },
+  { value: 'kyoto', label: 'Kyoto', parent: 'japan' },
+  // Mexico
+  { value: 'mexico-city', label: 'Mexico City', parent: 'mexico' },
+  { value: 'guadalajara', label: 'Guadalajara', parent: 'mexico' },
+  { value: 'monterrey', label: 'Monterrey', parent: 'mexico' },
+  // Netherlands
+  { value: 'amsterdam', label: 'Amsterdam', parent: 'netherlands' },
+  { value: 'rotterdam', label: 'Rotterdam', parent: 'netherlands' },
+  { value: 'the-hague', label: 'The Hague', parent: 'netherlands' },
+  // Nigeria
+  { value: 'lagos', label: 'Lagos', parent: 'nigeria' },
+  { value: 'abuja', label: 'Abuja', parent: 'nigeria' },
+  { value: 'kano', label: 'Kano', parent: 'nigeria' },
+  // Portugal
+  { value: 'lisbon', label: 'Lisbon', parent: 'portugal' },
+  { value: 'porto', label: 'Porto', parent: 'portugal' },
+  { value: 'braga', label: 'Braga', parent: 'portugal' },
+  // South Korea
+  { value: 'seoul', label: 'Seoul', parent: 'south-korea' },
+  { value: 'busan', label: 'Busan', parent: 'south-korea' },
+  { value: 'incheon', label: 'Incheon', parent: 'south-korea' },
+  // Spain
+  { value: 'madrid', label: 'Madrid', parent: 'spain' },
+  { value: 'barcelona', label: 'Barcelona', parent: 'spain' },
+  { value: 'seville', label: 'Seville', parent: 'spain' },
+  // Sweden
+  { value: 'stockholm', label: 'Stockholm', parent: 'sweden' },
+  { value: 'gothenburg', label: 'Gothenburg', parent: 'sweden' },
+  { value: 'malmo', label: 'Malmö', parent: 'sweden' },
+  // UAE
+  { value: 'dubai', label: 'Dubai', parent: 'uae' },
+  { value: 'abu-dhabi', label: 'Abu Dhabi', parent: 'uae' },
+  { value: 'sharjah', label: 'Sharjah', parent: 'uae' },
+  // UK
+  { value: 'london', label: 'London', parent: 'uk' },
+  { value: 'manchester', label: 'Manchester', parent: 'uk' },
+  { value: 'birmingham', label: 'Birmingham', parent: 'uk' },
+  // USA
+  { value: 'new-york', label: 'New York', parent: 'usa' },
+  { value: 'los-angeles', label: 'Los Angeles', parent: 'usa' },
+  { value: 'chicago', label: 'Chicago', parent: 'usa' },
+];
+
+export const businessNames: readonly FieldOption[] = [
+  { value: 'alcove', label: 'Alcove' },
+  { value: 'bravo', label: 'Bravo' },
+  { value: 'crest', label: 'Crest' },
+  { value: 'drift', label: 'Drift' },
+  { value: 'dune', label: 'Dune' },
+  { value: 'echo', label: 'Echo' },
+  { value: 'ember', label: 'Ember' },
+  { value: 'fable', label: 'Fable' },
+  { value: 'grove', label: 'Grove' },
+  { value: 'haven', label: 'Haven' },
+  { value: 'iris', label: 'Iris' },
+  { value: 'juniper', label: 'Juniper' },
+  { value: 'kinfolk', label: 'Kinfolk' },
+  { value: 'luma', label: 'Luma' },
+  { value: 'lunar', label: 'Lunar' },
+  { value: 'meridian', label: 'Meridian' },
+  { value: 'muse', label: 'Muse' },
+  { value: 'nora', label: 'Nora' },
+  { value: 'novo', label: 'Novo' },
+  { value: 'oriel', label: 'Oriel' },
+  { value: 'paseo', label: 'Paseo' },
+  { value: 'quill', label: 'Quill' },
+  { value: 'reverie', label: 'Reverie' },
+  { value: 'silo', label: 'Silo' },
+  { value: 'solace', label: 'Solace' },
+  { value: 'tide', label: 'Tide' },
+  { value: 'umbra', label: 'Umbra' },
+  { value: 'vela', label: 'Vela' },
+  { value: 'wren', label: 'Wren' },
+  { value: 'zenith', label: 'Zenith' },
+];
+
+export const personalityEthosOptions: readonly FieldOption[] = [
+  { value: 'minimalist', label: 'Minimalist' },
+  { value: 'bold-disruptive', label: 'Bold & Disruptive' },
+  { value: 'warm-approachable', label: 'Warm & Approachable' },
+  { value: 'premium-exclusive', label: 'Premium & Exclusive' },
+  { value: 'playful-energetic', label: 'Playful & Energetic' },
+  { value: 'sustainable-conscious', label: 'Sustainable & Conscious' },
+  { value: 'heritage-craft', label: 'Heritage & Craft' },
+  { value: 'modern-clean', label: 'Modern & Clean' },
+  { value: 'edgy-alternative', label: 'Edgy & Alternative' },
+  { value: 'trusted-reliable', label: 'Trusted & Reliable' },
+  { value: 'innovative-forward', label: 'Innovative & Future-forward' },
+  { value: 'community-driven', label: 'Community-driven' },
+  { value: 'artistic-expressive', label: 'Artistic & Expressive' },
+  { value: 'serene-calm', label: 'Serene & Calm' },
+  { value: 'rebellious-raw', label: 'Rebellious & Raw' },
+];
+
+export const emotionMoodPathosOptions: readonly FieldOption[] = [
+  { value: 'joyful', label: 'Joyful' },
+  { value: 'melancholic', label: 'Melancholic' },
+  { value: 'nostalgic', label: 'Nostalgic' },
+  { value: 'tense-urgent', label: 'Tense & Urgent' },
+  { value: 'dreamy-ethereal', label: 'Dreamy & Ethereal' },
+  { value: 'gritty-raw', label: 'Gritty & Raw' },
+  { value: 'optimistic', label: 'Optimistic' },
+  { value: 'mysterious', label: 'Mysterious' },
+  { value: 'romantic', label: 'Romantic' },
+  { value: 'empowering', label: 'Empowering' },
+  { value: 'playful', label: 'Playful' },
+  { value: 'serene', label: 'Serene' },
+  { value: 'anxious', label: 'Anxious' },
+  { value: 'triumphant', label: 'Triumphant' },
+  { value: 'wistful', label: 'Wistful' },
+];
+
+export const targetAudienceOptions: readonly FieldOption[] = [
+  { value: 'gen-z', label: 'Gen Z (18–24)' },
+  { value: 'millennials', label: 'Millennials (25–40)' },
+  { value: 'gen-x', label: 'Gen X (40–55)' },
+  { value: 'baby-boomers', label: 'Baby Boomers (55+)' },
+  { value: 'children', label: 'Children (5–12)' },
+  { value: 'teenagers', label: 'Teenagers (13–17)' },
+  { value: 'young-professionals', label: 'Young Professionals' },
+  { value: 'parents-families', label: 'Parents & Families' },
+  { value: 'creatives-makers', label: 'Creatives & Makers' },
+  { value: 'entrepreneurs', label: 'Entrepreneurs & Founders' },
+  { value: 'health-conscious', label: 'Health-conscious Consumers' },
+  { value: 'luxury-consumers', label: 'Luxury Consumers' },
+  { value: 'budget-shoppers', label: 'Budget-conscious Shoppers' },
+  { value: 'sports-enthusiasts', label: 'Sports Enthusiasts' },
+  { value: 'tech-early-adopters', label: 'Tech Early Adopters' },
+];
