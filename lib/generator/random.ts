@@ -28,7 +28,7 @@ const VOWEL_SOUND = /^[aeiou]/i;
 
 // Spelled with a leading vowel but pronounced with a leading consonant sound
 // (e.g. "university" → /juː.../), so the indefinite article stays "a".
-const CONSONANT_SOUND_EXCEPTIONS = [
+export const CONSONANT_SOUND_EXCEPTIONS = [
   'university',
   'unicorn',
   'uniform',

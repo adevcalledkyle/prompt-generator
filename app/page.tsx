@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import PromptGenerator from '@/components/PromptGenerator';
 
 export default function Home() {
@@ -11,6 +12,9 @@ export default function Home() {
           <p className="max-w-sm text-sm text-zinc-600 dark:text-zinc-400">
             Generate a focused creative brief to kick off your next practice session.
           </p>
+          <Link href="/saved" className="text-sm text-zinc-600 underline dark:text-zinc-400">
+            View saved prompts
+          </Link>
         </div>
         <PromptGenerator />
       </main>

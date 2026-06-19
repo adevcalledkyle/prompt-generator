@@ -11,3 +11,7 @@ export const industries: readonly FieldOption[] = [
   { value: Industry.Illustration, label: 'Illustration' },
   { value: Industry.Conceptual, label: 'Conceptual' },
 ];
+
+export function industryLabel(industry: Industry): string {
+  return industries.find((option) => option.value === industry)?.label ?? industry;
+}

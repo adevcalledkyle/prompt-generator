@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Industry } from '../types';
 import { animationColourTraits, animationDimensions, animationSubjects } from '../seed-data';
 import { generatePrompt, GenerationHistory, deliverableLabelsByIndustry } from './index';
+import { CONSONANT_SOUND_EXCEPTIONS } from './random';
 
 const ALL_INDUSTRIES = Object.values(Industry);
 
@@ -73,7 +74,10 @@ describe('generatePrompt — basic vs advanced field quantity', () => {
 });
 
 describe('generatePrompt — advanced output obeys English grammar', () => {
-  const VOWEL_INITIAL_NOUN_WITH_WRONG_ARTICLE = /\ba\s+[aeiouAEIOU]/;
+  // "a university", "a unicorn" etc. are correct despite the leading vowel letter —
+  // exclude them so the check only flags genuine "a apple"-style mistakes.
+  const exceptionPattern = CONSONANT_SOUND_EXCEPTIONS.join('|');
+  const VOWEL_INITIAL_NOUN_WITH_WRONG_ARTICLE = new RegExp(`\\ba\\s+(?!(?:${exceptionPattern})\\b)[aeiouAEIOU]`, 'i');
   const CONSONANT_INITIAL_NOUN_WITH_WRONG_ARTICLE = /\ban\s+[^aeiouAEIOU\s]/;
 
   for (const industry of ALL_INDUSTRIES) {

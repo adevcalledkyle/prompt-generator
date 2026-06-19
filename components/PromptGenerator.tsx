@@ -1,8 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { Industry } from '@/lib/types';
-import { industries } from '@/lib/seed-data';
+import { industries, industryLabel } from '@/lib/seed-data';
 import {
   generatePrompt,
   GenerationHistory,
@@ -10,6 +9,8 @@ import {
   type GeneratorMode,
   type IndustrySelection,
 } from '@/lib/generator';
+import { useSavedPrompts } from '@/hooks/useSavedPrompts';
+import SavePromptButton from './SavePromptButton';
 
 export default function PromptGenerator() {
   const [selection, setSelection] = useState<IndustrySelection>('all');
@@ -17,6 +18,7 @@ export default function PromptGenerator() {
   const [result, setResult] = useState<GeneratedPromptResult | null>(null);
 
   const historyRef = useRef<GenerationHistory>(new GenerationHistory());
+  const { isSaved, toggleSaved } = useSavedPrompts();
 
   function handleGenerate(): void {
     setResult(generatePrompt(selection, mode, historyRef.current));
@@ -86,10 +88,8 @@ export default function PromptGenerator() {
           </p>
         )}
       </div>
+
+      {result ? <SavePromptButton saved={isSaved(result.id)} onToggle={() => toggleSaved(result)} /> : null}
     </div>
   );
-}
-
-function industryLabel(industry: Industry): string {
-  return industries.find((option) => option.value === industry)?.label ?? industry;
 }

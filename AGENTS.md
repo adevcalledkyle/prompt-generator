@@ -26,9 +26,18 @@ components — always import from /lib/seed-data/.
 - The API call receives only resolved values — never raw field keys
 - Output must read as a natural-language brief, not a list of attributes
 
+## Persistence
+
+- Client-side persistence (e.g. localStorage) for saved/favourited prompts is in scope
+- A real database is not — localStorage is the storage layer until a backing
+  store is explicitly scoped
+- Persistence helpers must be testable without a browser: accept an injectable
+  storage interface rather than reading `window.localStorage` directly inside
+  the logic, and only resolve the real `localStorage` at the call site
+
 ## Do not
 
 - Invent field values not present in seed files or BRIEF-MVP.md
-- Add auth, database, or persistence logic (out of MVP scope)
+- Add auth or a backing database (out of MVP scope)
 - Create canvas or drawing functionality (out of MVP scope)
 <!-- END:nextjs-agent-rules -->
