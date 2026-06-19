@@ -25,14 +25,14 @@ export const animationColourTraits: readonly FieldOption[] = [
   { value: 'grey', label: 'grey' },
 ];
 
-// {article} and {target} are filled with a second animation subject (and its
-// matching "a"/"an") when the clause is assembled
+// A second animation subject (with its matching "a"/"an") is appended after
+// the action verb phrase when the clause is assembled
 export const animationActions: readonly FieldOption[] = [
-  { value: 'running-from', label: 'running from {article} {target}' },
-  { value: 'chasing', label: 'chasing {article} {target}' },
-  { value: 'playing-with', label: 'playing with {article} {target}' },
-  { value: 'hiding-from', label: 'hiding from {article} {target}' },
-  { value: 'racing', label: 'racing {article} {target}' },
+  { value: 'running-from', label: 'running from' },
+  { value: 'chasing', label: 'chasing' },
+  { value: 'playing-with', label: 'playing with' },
+  { value: 'hiding-from', label: 'hiding from' },
+  { value: 'racing', label: 'racing' },
 ];
 
 export const animationSettings: readonly FieldOption[] = [

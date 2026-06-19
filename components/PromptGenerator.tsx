@@ -5,23 +5,64 @@ import { industries, industryLabel } from '@/lib/seed-data';
 import {
   generatePrompt,
   GenerationHistory,
+  EMPTY_LOCK_STATE,
+  buildLocksByIndustry,
+  effectiveSelection,
+  handleIndustryChange,
+  isFieldLocked as isFieldLockedFor,
+  toggleFieldLock,
+  type FieldLockState,
   type GeneratedPromptResult,
   type GeneratorMode,
   type IndustrySelection,
 } from '@/lib/generator';
 import { useSavedPrompts } from '@/hooks/useSavedPrompts';
 import SavePromptButton from './SavePromptButton';
+import PromptOutput from './PromptOutput';
 
 export default function PromptGenerator() {
   const [selection, setSelection] = useState<IndustrySelection>('all');
   const [mode, setMode] = useState<GeneratorMode>('basic');
   const [result, setResult] = useState<GeneratedPromptResult | null>(null);
+  const [blockedMessage, setBlockedMessage] = useState<string | null>(null);
+  const [lockState, setLockState] = useState<FieldLockState>(EMPTY_LOCK_STATE);
 
   const historyRef = useRef<GenerationHistory>(new GenerationHistory());
   const { isSaved, toggleSaved } = useSavedPrompts();
 
+  function handleSelectionChange(newSelection: IndustrySelection): void {
+    setLockState((previous) => handleIndustryChange(previous, newSelection));
+    setSelection(newSelection);
+  }
+
   function handleGenerate(): void {
-    setResult(generatePrompt(selection, mode, historyRef.current));
+    const outcome = generatePrompt(
+      effectiveSelection(lockState, selection),
+      mode,
+      historyRef.current,
+      Math.random,
+      buildLocksByIndustry(lockState)
+    );
+    if (outcome.status === 'blocked') {
+      setBlockedMessage(outcome.message);
+      return;
+    }
+    setBlockedMessage(null);
+    setResult(outcome.result);
+  }
+
+  function handleToggleFieldLock(key: string, index: number): void {
+    if (!result) {
+      return;
+    }
+    setLockState((previous) => toggleFieldLock(previous, result.industry, key, index));
+  }
+
+  function isFieldLocked(key: string): boolean {
+    if (!result) {
+      return false;
+    }
+    return isFieldLockedFor(lockState, result.industry, key);
   }
 
   return (
@@ -33,7 +74,7 @@ export default function PromptGenerator() {
         <select
           id="industry-selector"
           value={selection}
-          onChange={(event) => setSelection(event.target.value as IndustrySelection)}
+          onChange={(event) => handleSelectionChange(event.target.value as IndustrySelection)}
           className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
         >
           <option value="all">All industries</option>
@@ -43,6 +84,11 @@ export default function PromptGenerator() {
             </option>
           ))}
         </select>
+        {selection === 'all' && lockState.lockedIndustry ? (
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Pinned to {industryLabel(lockState.lockedIndustry)} while a field there is locked.
+          </p>
+        ) : null}
       </div>
 
       <div className="flex flex-col gap-2">
@@ -74,17 +120,30 @@ export default function PromptGenerator() {
         Generate
       </button>
 
+      {blockedMessage ? (
+        <p role="alert" className="text-center text-sm text-red-600 dark:text-red-400">
+          {blockedMessage}
+        </p>
+      ) : null}
+
       <div className="min-h-24 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900">
         {result ? (
           <>
             <p className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
               {industryLabel(result.industry)}
             </p>
-            <p className="mt-2 text-base text-zinc-900 dark:text-zinc-100">{result.output}</p>
+            <div className="mt-2">
+              <PromptOutput
+                segments={result.segments}
+                isFieldLocked={isFieldLocked}
+                onToggleFieldLock={handleToggleFieldLock}
+              />
+            </div>
           </>
         ) : (
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Pick an industry and click Generate to get a creative brief.
+            Pick an industry and click Generate to get a creative brief. Each highlighted word can be locked
+            so it survives the next regeneration.
           </p>
         )}
       </div>

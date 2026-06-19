@@ -26,6 +26,7 @@ function fakeResult(overrides: Partial<GeneratedPromptResult> = {}): GeneratedPr
     mode: 'basic',
     deliverable: 'logo',
     output: 'Design a logo for a bakery.',
+    segments: [],
     ...overrides,
   };
 }

@@ -3,8 +3,18 @@ import { Industry } from '../types';
 import { animationColourTraits, animationDimensions, animationSubjects } from '../seed-data';
 import { generatePrompt, GenerationHistory, deliverableLabelsByIndustry } from './index';
 import { CONSONANT_SOUND_EXCEPTIONS } from './random';
+import type { GeneratedPromptResult } from './types';
 
 const ALL_INDUSTRIES = Object.values(Industry);
+
+/** Unwraps an "ok" outcome for tests that don't exercise the full-lock blocking path */
+function generateOk(...args: Parameters<typeof generatePrompt>): GeneratedPromptResult {
+  const outcome = generatePrompt(...args);
+  if (outcome.status !== 'ok') {
+    throw new Error(`expected an "ok" outcome but generation was blocked: ${outcome.message}`);
+  }
+  return outcome.result;
+}
 
 function deliverableBelongsToIndustry(industry: Industry, deliverable: string): boolean {
   if (industry === Industry.Animation) {
@@ -25,7 +35,7 @@ describe('generatePrompt — selector + generation', () => {
     it(`generates a deliverable from ${industry}'s own group when ${industry} is selected`, () => {
       const history = new GenerationHistory();
       for (let i = 0; i < 10; i += 1) {
-        const result = generatePrompt(industry, 'basic', history, Math.random);
+        const result = generateOk(industry, 'basic', history, Math.random);
         expect(result.industry).toBe(industry);
         expect(deliverableBelongsToIndustry(industry, result.deliverable)).toBe(true);
       }
@@ -39,7 +49,7 @@ describe('generatePrompt — unselected ("all") sequence', () => {
     const seenIndustries = new Set<Industry>();
 
     for (let i = 0; i < 60; i += 1) {
-      const result = generatePrompt('all', 'basic', history, Math.random);
+      const result = generateOk('all', 'basic', history, Math.random);
       seenIndustries.add(result.industry);
     }
 
@@ -50,7 +60,7 @@ describe('generatePrompt — unselected ("all") sequence', () => {
     const history = new GenerationHistory();
 
     for (let i = 0; i < 60; i += 1) {
-      const result = generatePrompt('all', 'basic', history, Math.random);
+      const result = generateOk('all', 'basic', history, Math.random);
       expect(deliverableBelongsToIndustry(result.industry, result.deliverable)).toBe(true);
     }
   });
@@ -61,8 +71,8 @@ describe('generatePrompt — basic vs advanced field quantity', () => {
     it(`advanced output for ${industry} contains more detail than basic output`, () => {
       const history = new GenerationHistory();
       for (let i = 0; i < 5; i += 1) {
-        const basicResult = generatePrompt(industry, 'basic', history, Math.random);
-        const advancedResult = generatePrompt(industry, 'advanced', history, Math.random);
+        const basicResult = generateOk(industry, 'basic', history, Math.random);
+        const advancedResult = generateOk(industry, 'advanced', history, Math.random);
 
         const basicWordCount = basicResult.output.trim().split(/\s+/).length;
         const advancedWordCount = advancedResult.output.trim().split(/\s+/).length;
@@ -84,7 +94,7 @@ describe('generatePrompt — advanced output obeys English grammar', () => {
     it(`uses "a"/"an" correctly in ${industry} advanced output`, () => {
       const history = new GenerationHistory();
       for (let i = 0; i < 15; i += 1) {
-        const result = generatePrompt(industry, 'advanced', history, Math.random);
+        const result = generateOk(industry, 'advanced', history, Math.random);
         expect(result.output).not.toMatch(VOWEL_INITIAL_NOUN_WITH_WRONG_ARTICLE);
         expect(result.output).not.toMatch(CONSONANT_INITIAL_NOUN_WITH_WRONG_ARTICLE);
       }
@@ -95,7 +105,7 @@ describe('generatePrompt — advanced output obeys English grammar', () => {
     const history = new GenerationHistory();
     let sawExplainer = false;
     for (let i = 0; i < 30; i += 1) {
-      const result = generatePrompt(Industry.Motion, 'advanced', history, Math.random);
+      const result = generateOk(Industry.Motion, 'advanced', history, Math.random);
       if (result.deliverable === 'explainer') {
         sawExplainer = true;
         expect(result.output.startsWith('Animate an explainer')).toBe(true);
@@ -108,7 +118,7 @@ describe('generatePrompt — advanced output obeys English grammar', () => {
   it('rewords the article for Graphic motif clauses ("an image" not "a image")', () => {
     const history = new GenerationHistory();
     for (let i = 0; i < 30; i += 1) {
-      const result = generatePrompt(Industry.Graphic, 'advanced', history, Math.random);
+      const result = generateOk(Industry.Graphic, 'advanced', history, Math.random);
       expect(result.output).not.toContain('a image');
     }
   });

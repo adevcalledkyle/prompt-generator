@@ -8,11 +8,11 @@ export const brandingDeliverables: readonly FieldOption[] = [
   { value: 'brand-guidelines', label: 'set of brand guidelines' },
 ];
 
-// {colour} is replaced with a colour label when the clause is assembled
+// A colour label is appended ("... coloured {colour}") when the clause is assembled
 export const brandingApplicationClauses: readonly FieldOption[] = [
-  { value: 'sportswear', label: 'applied on sportswear coloured {colour}' },
-  { value: 'packaging', label: 'applied across packaging coloured {colour}' },
-  { value: 'signage', label: 'applied on storefront signage coloured {colour}' },
-  { value: 'stationery', label: 'applied across stationery coloured {colour}' },
-  { value: 'vehicle-livery', label: 'applied on vehicle livery coloured {colour}' },
+  { value: 'sportswear', label: 'applied on sportswear' },
+  { value: 'packaging', label: 'applied across packaging' },
+  { value: 'signage', label: 'applied on storefront signage' },
+  { value: 'stationery', label: 'applied across stationery' },
+  { value: 'vehicle-livery', label: 'applied on vehicle livery' },
 ];

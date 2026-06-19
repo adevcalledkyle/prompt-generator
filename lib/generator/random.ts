@@ -1,3 +1,5 @@
+import type { FieldLocks } from './types';
+
 export type RandomFn = () => number;
 
 export interface Pick<T> {
@@ -11,11 +13,41 @@ export function pick<T>(items: readonly T[], rand: RandomFn): Pick<T> {
 }
 
 /**
- * Picks two distinct items from the same list without looping — a constant-value
- * `rand` (as used by deterministic tests) must still terminate.
+ * Picks `key`'s value for a recipe field — reusing the locked index from `locks`
+ * when present, otherwise picking randomly. This is what makes individual
+ * seed-data fields in a prompt lockable across regenerations.
  */
-export function pickDistinctPair<T>(items: readonly T[], rand: RandomFn): readonly [Pick<T>, Pick<T>] {
-  const first = pick(items, rand);
+export function resolveField<T>(
+  key: string,
+  items: readonly T[],
+  rand: RandomFn,
+  locks: FieldLocks
+): Pick<T> {
+  const lockedIndex = locks[key];
+  if (lockedIndex !== undefined && lockedIndex >= 0 && lockedIndex < items.length) {
+    return { item: items[lockedIndex], index: lockedIndex };
+  }
+  return pick(items, rand);
+}
+
+/**
+ * Resolves two distinct items from the same list, each independently lockable
+ * under its own key. If only one is locked, the other is re-picked distinct
+ * from it; a constant-value `rand` must still terminate without looping.
+ */
+export function resolveDistinctPair<T>(
+  keys: readonly [string, string],
+  items: readonly T[],
+  rand: RandomFn,
+  locks: FieldLocks
+): readonly [Pick<T>, Pick<T>] {
+  const first = resolveField(keys[0], items, rand, locks);
+
+  const lockedSecondIndex = locks[keys[1]];
+  if (lockedSecondIndex !== undefined && lockedSecondIndex >= 0 && lockedSecondIndex < items.length) {
+    return [first, { item: items[lockedSecondIndex], index: lockedSecondIndex }];
+  }
+
   if (items.length <= 1) {
     return [first, first];
   }
@@ -54,11 +86,4 @@ export function article(word: string): 'a' | 'an' {
 
 export function capitalize(text: string): string {
   return text.length === 0 ? text : text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-export function fillTemplate(template: string, replacements: Readonly<Record<string, string>>): string {
-  return Object.entries(replacements).reduce(
-    (result, [key, value]) => result.replace(`{${key}}`, value),
-    template
-  );
 }

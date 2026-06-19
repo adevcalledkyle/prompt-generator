@@ -110,3 +110,78 @@ Function:
 **Delta from previous:** N/A — first version
 
 ---
+## FEAT-003: Implement saving
+### v1.0 — 2026-06-20
+
+**Prompt:**
+TASK: produce a save function for storing and in new page reaccessing saved prompts and also unsaving prompt
+Deliverables: 
+1. function to toggle save of prompt
+2. new page view to see all stored saved prompts
+3. button to toggle save prompt generated (justified center and placed below prompt output)
+
+Accepted Criteria: 
+- button should have a icon change from unsaved vs saved
+- new saved page view should be accessible even if empty 
+- saved page if empty should display a message addressing no saved prompts. Save a generated prompt to see it populate here (improve copy)
+- function should be able to toggle in / out of storage
+- stored saved prompt should utilise localstorage first prior to selection of database
+- saved prompts should have the industry belongs to, the prompt, the datetime generated, boolean state if drawn/created
+- inclusion of tests
+
+ Tests should validate:
+ - storage of saved and structure captured
+ - removal from storage of saved on retrigger function
+
+**Output quality:** 8/10
+**Correctness:** Did what was asked. Had to modify agent.md for storage. 
+**Next iteraton**Focus on saving prompts liked and also providing feedback to each combination element to improve future prompts. Also locking aspects and on regenerate only changes aspect e.g. pirate but regenerates situation and environment
+**Constraint adherence:** 
+**Pattern consistency:** N/A (first feature)
+**Edit effort:** ~0% ()
+**Action:** Accepted
+
+**Delta from previous:** N/A — first version
+
+------
+## FEAT-004: Impelment locking of attributes provided
+### v1.0 — 2026-06-20
+
+**Prompt:**
+TASK: produce a function that locks/unlocks lib/seed-data where applied in prompt outputs for each area applied. Also prevents generation if formula of combination outputted in basic / advanced is locked for all fields
+
+Deliverables: 
+1. function to toggle lock/unlock on selected prompt
+2. modifications to prompt generate to feed in locked lib/seed-data elements in sequence so regenerate only occurs on any unlocked fields and grammar connecting together in output
+3. buttons placed top right corner of  lib/seed-data where applied in each placement in prompt
+
+Accepted Criteria: 
+- lock icon placed at each instance of lib/seed-data in produced output prompt
+- lock aspect can be toggled from locked to unlocked
+- lock icon changes on state
+- locking works in advanced and basic version
+
+ Tests should validate:
+ - lock aspect then generate function produces output with locked element and changed unlocked element
+ - lock aspect can be toggled from locked to unlocked
+ - new test for generate function if all aspects locked e.g. in basic version then regenerate should be blocked from trigger and error message should return saying unlock must occur on 1 field to occur
+
+**Output quality:** 8/10
+**Correctness:** Did what was asked. Used a large capacity of tokens due to rewrites on previous logic and structuring surrounding output. 
+**Next iteraton**Refinement to each combination element to improve future prompts required. Also consideration for creating expansion to basic/advanced with custom where when industry is selected can go through and scope your prompt generator yourself and save a custom combination. e.g. if working through a poster series then need poster and need same output fields changing e.g. client, target audience, colour for series. Also need to consider variation generation e.g. graphic design -> poster generate 25/50/75/100 variants and lock them. 
+**Constraint adherence:** 
+**Pattern consistency:** N/A (first feature)
+**Edit effort:** ~10% ()
+**Action:** Had to correct all generate to lock in the industry so regenerate worked with the already provided field. Similarily that on navigating different industries you would not return with a field locked you already had passed a couple of itereations prior. 
+
+prompt:
+task: correct the handling logic surrounding locked fields so that locks better respect navigation of industries
+
+Accepted Criteria: 
+- when no industry is selected and a field is locked. Ensure the industry that field belongs to is locked e.g. UI-> mobile app locked then can't switch to branding. However if lock client/target then allow changes in industry and preservation of the locked client
+- when industry is changed locked fields should be cleared e.g. UI -> graphic design with mobile app locked. On return to UI should not be locked
+- icon should respect these logic updates for the current state in locked/unlocked of the element from lib/seed-data
+
+**Delta from previous:** N/A — first version
+
+---

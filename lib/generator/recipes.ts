@@ -31,8 +31,9 @@ import {
   conceptualBuildTraits,
   conceptualHairTraits,
 } from '../seed-data';
-import { article, capitalize, fillTemplate, pick, pickDistinctPair, type RandomFn } from './random';
-import type { RecipeResult } from './types';
+import { article, capitalize, resolveDistinctPair, resolveField, type RandomFn } from './random';
+import { field, text } from './segments';
+import type { FieldLocks, PromptSegment, RecipeResult } from './types';
 
 function cityCountryLabel(citySeedIndex: number): string {
   const city = cities[citySeedIndex];
@@ -40,143 +41,255 @@ function cityCountryLabel(citySeedIndex: number): string {
   return country ? country.label : '';
 }
 
-function buildBrandingPrompt(rand: RandomFn): RecipeResult {
-  const deliverable = pick(brandingDeliverables, rand);
-  const businessType = pick(businessTypes, rand);
-  const audience = pick(targetAudienceOptions, rand);
-  const style = pick(visualStyles, rand);
-  const city = pick(cities, rand);
-  const businessName = pick(businessNames, rand);
-  const applicationClause = pick(brandingApplicationClauses, rand);
-  const colour = pick(colours, rand);
+function buildBrandingPrompt(rand: RandomFn, locks: FieldLocks): RecipeResult {
+  const deliverable = resolveField('deliverable', brandingDeliverables, rand, locks);
+  const businessType = resolveField('businessType', businessTypes, rand, locks);
+  const audience = resolveField('audience', targetAudienceOptions, rand, locks);
+  const style = resolveField('style', visualStyles, rand, locks);
+  const city = resolveField('city', cities, rand, locks);
+  const businessName = resolveField('businessName', businessNames, rand, locks);
+  const applicationClause = resolveField('applicationClause', brandingApplicationClauses, rand, locks);
+  const colour = resolveField('colour', colours, rand, locks);
 
-  const businessTypeLabel = businessType.item.label.toLowerCase();
   const deliverableLabel = deliverable.item.label;
+  const businessTypeLabel = businessType.item.label.toLowerCase();
+  const businessNameLabel = businessName.item.label.toLowerCase();
 
-  const basic = `${capitalize('design')} ${article(deliverableLabel)} ${deliverableLabel} for ${article(businessTypeLabel)} ${businessTypeLabel}.`;
+  const basicSegments: PromptSegment[] = [
+    text(`${capitalize('design')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(` for ${article(businessTypeLabel)} `),
+    field('businessType', businessTypeLabel, businessType.index),
+    text('.'),
+  ];
 
-  const sentenceOne = `${capitalize('design')} ${article(style.item.label)} ${style.item.label} ${deliverableLabel} for ${article(businessTypeLabel)} ${businessTypeLabel} from ${city.item.label}, ${cityCountryLabel(city.index)}, called ${businessName.item.label.toLowerCase()}.`;
-  const sentenceTwo = `The ${deliverableLabel} will be ${fillTemplate(applicationClause.item.label, { colour: colour.item.label })}, for an audience of ${audience.item.label}.`;
-  const advanced = `${sentenceOne} ${sentenceTwo}`;
+  const advancedSegments: PromptSegment[] = [
+    text(`${capitalize('design')} ${article(style.item.label)} `),
+    field('style', style.item.label, style.index),
+    text(' '),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(` for ${article(businessTypeLabel)} `),
+    field('businessType', businessTypeLabel, businessType.index),
+    text(' from '),
+    field('city', city.item.label, city.index),
+    text(`, ${cityCountryLabel(city.index)}, called `),
+    field('businessName', businessNameLabel, businessName.index),
+    text(`. The ${deliverableLabel} will be `),
+    field('applicationClause', applicationClause.item.label, applicationClause.index),
+    text(' coloured '),
+    field('colour', colour.item.label, colour.index),
+    text(', for an audience of '),
+    field('audience', audience.item.label, audience.index),
+    text('.'),
+  ];
 
   return {
     deliverable: deliverableLabel,
-    basic,
-    advanced,
+    basicSegments,
+    advancedSegments,
     comboKey: `${deliverable.index}-${businessType.index}-${audience.index}`,
     comboSpaceSize: brandingDeliverables.length * businessTypes.length * targetAudienceOptions.length,
   };
 }
 
-function buildGraphicPrompt(rand: RandomFn): RecipeResult {
-  const deliverable = pick(graphicDeliverables, rand);
-  const businessType = pick(businessTypes, rand);
-  const audience = pick(targetAudienceOptions, rand);
-  const style = pick(visualStyles, rand);
-  const colour = pick(colours, rand);
-  const motif = pick(graphicVisualMotifs, rand);
+function buildGraphicPrompt(rand: RandomFn, locks: FieldLocks): RecipeResult {
+  const deliverable = resolveField('deliverable', graphicDeliverables, rand, locks);
+  const businessType = resolveField('businessType', businessTypes, rand, locks);
+  const audience = resolveField('audience', targetAudienceOptions, rand, locks);
+  const style = resolveField('style', visualStyles, rand, locks);
+  const colour = resolveField('colour', colours, rand, locks);
+  const motif = resolveField('motif', graphicVisualMotifs, rand, locks);
 
-  const businessTypeLabel = businessType.item.label.toLowerCase();
   const deliverableLabel = deliverable.item.label;
+  const businessTypeLabel = businessType.item.label.toLowerCase();
 
-  const basic = `${capitalize('design')} ${article(deliverableLabel)} ${deliverableLabel} for ${article(businessTypeLabel)} ${businessTypeLabel}.`;
+  const basicSegments: PromptSegment[] = [
+    text(`${capitalize('design')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(` for ${article(businessTypeLabel)} `),
+    field('businessType', businessTypeLabel, businessType.index),
+    text('.'),
+  ];
 
-  const sentenceOne = `${capitalize('design')} ${article(style.item.label)} ${style.item.label} ${deliverableLabel} for ${article(businessTypeLabel)} ${businessTypeLabel}.`;
-  const sentenceTwo = `The design must include the colour ${colour.item.label} and feature ${article('image')} image inspired by ${motif.item.label}, aimed at ${audience.item.label}.`;
-  const advanced = `${sentenceOne} ${sentenceTwo}`;
+  const advancedSegments: PromptSegment[] = [
+    text(`${capitalize('design')} ${article(style.item.label)} `),
+    field('style', style.item.label, style.index),
+    text(' '),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(` for ${article(businessTypeLabel)} `),
+    field('businessType', businessTypeLabel, businessType.index),
+    text('. The design must include the colour '),
+    field('colour', colour.item.label, colour.index),
+    text(` and feature ${article('image')} image inspired by `),
+    field('motif', motif.item.label, motif.index),
+    text(', aimed at '),
+    field('audience', audience.item.label, audience.index),
+    text('.'),
+  ];
 
   return {
     deliverable: deliverableLabel,
-    basic,
-    advanced,
+    basicSegments,
+    advancedSegments,
     comboKey: `${deliverable.index}-${businessType.index}-${audience.index}`,
     comboSpaceSize: graphicDeliverables.length * businessTypes.length * targetAudienceOptions.length,
   };
 }
 
-function buildEditorialPrompt(rand: RandomFn): RecipeResult {
-  const deliverable = pick(editorialDeliverables, rand);
-  const businessType = pick(businessTypes, rand);
-  const focus = pick(editorialFocusClauses, rand);
-  const businessName = pick(businessNames, rand);
+function buildEditorialPrompt(rand: RandomFn, locks: FieldLocks): RecipeResult {
+  const deliverable = resolveField('deliverable', editorialDeliverables, rand, locks);
+  const businessType = resolveField('businessType', businessTypes, rand, locks);
+  const focus = resolveField('focus', editorialFocusClauses, rand, locks);
+  const businessName = resolveField('businessName', businessNames, rand, locks);
 
-  const businessTypeLabel = businessType.item.label.toLowerCase();
   const deliverableLabel = deliverable.item.label;
+  const businessTypeLabel = businessType.item.label.toLowerCase();
+  const businessNameLabel = businessName.item.label.toLowerCase();
 
-  const basic = `${capitalize('create')} ${article(deliverableLabel)} ${deliverableLabel} for ${article(businessTypeLabel)} ${businessTypeLabel}.`;
-  const advanced = `${capitalize('create')} ${article(deliverableLabel)} ${deliverableLabel} for ${article(businessTypeLabel)} ${businessTypeLabel} called ${businessName.item.label.toLowerCase()}, for a target audience focused on ${focus.item.label}.`;
+  const basicSegments: PromptSegment[] = [
+    text(`${capitalize('create')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(` for ${article(businessTypeLabel)} `),
+    field('businessType', businessTypeLabel, businessType.index),
+    text('.'),
+  ];
+
+  const advancedSegments: PromptSegment[] = [
+    text(`${capitalize('create')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(` for ${article(businessTypeLabel)} `),
+    field('businessType', businessTypeLabel, businessType.index),
+    text(' called '),
+    field('businessName', businessNameLabel, businessName.index),
+    text(', for a target audience focused on '),
+    field('focus', focus.item.label, focus.index),
+    text('.'),
+  ];
 
   return {
     deliverable: deliverableLabel,
-    basic,
-    advanced,
+    basicSegments,
+    advancedSegments,
     comboKey: `${deliverable.index}-${businessType.index}-${focus.index}`,
     comboSpaceSize: editorialDeliverables.length * businessTypes.length * editorialFocusClauses.length,
   };
 }
 
-function buildUIPrompt(rand: RandomFn): RecipeResult {
-  const deliverable = pick(uiDeliverables, rand);
-  const businessType = pick(businessTypes, rand);
-  const purpose = pick(uiPurposeClauses, rand);
-  const style = pick(visualStyles, rand);
+function buildUIPrompt(rand: RandomFn, locks: FieldLocks): RecipeResult {
+  const deliverable = resolveField('deliverable', uiDeliverables, rand, locks);
+  const businessType = resolveField('businessType', businessTypes, rand, locks);
+  const purpose = resolveField('purpose', uiPurposeClauses, rand, locks);
+  const style = resolveField('style', visualStyles, rand, locks);
 
-  const businessTypeLabel = businessType.item.label.toLowerCase();
   const deliverableLabel = deliverable.item.label;
+  const businessTypeLabel = businessType.item.label.toLowerCase();
 
-  const basic = `${capitalize('design')} ${article(deliverableLabel)} ${deliverableLabel} for ${article(businessTypeLabel)} ${businessTypeLabel}.`;
-  const advanced = `${capitalize('design')} ${article(style.item.label)} ${style.item.label} ${deliverableLabel} for ${article(businessTypeLabel)} ${businessTypeLabel} for ${purpose.item.label}.`;
+  const basicSegments: PromptSegment[] = [
+    text(`${capitalize('design')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(` for ${article(businessTypeLabel)} `),
+    field('businessType', businessTypeLabel, businessType.index),
+    text('.'),
+  ];
+
+  const advancedSegments: PromptSegment[] = [
+    text(`${capitalize('design')} ${article(style.item.label)} `),
+    field('style', style.item.label, style.index),
+    text(' '),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(` for ${article(businessTypeLabel)} `),
+    field('businessType', businessTypeLabel, businessType.index),
+    text(' for '),
+    field('purpose', purpose.item.label, purpose.index),
+    text('.'),
+  ];
 
   return {
     deliverable: deliverableLabel,
-    basic,
-    advanced,
+    basicSegments,
+    advancedSegments,
     comboKey: `${deliverable.index}-${businessType.index}-${purpose.index}`,
     comboSpaceSize: uiDeliverables.length * businessTypes.length * uiPurposeClauses.length,
   };
 }
 
-function buildMotionPrompt(rand: RandomFn): RecipeResult {
-  const deliverable = pick(motionDeliverables, rand);
-  const country = pick(countries, rand);
-  const issue = pick(motionIssues, rand);
-  const dataClause = pick(motionDataClauses, rand);
+function buildMotionPrompt(rand: RandomFn, locks: FieldLocks): RecipeResult {
+  const deliverable = resolveField('deliverable', motionDeliverables, rand, locks);
+  const country = resolveField('country', countries, rand, locks);
+  const issue = resolveField('issue', motionIssues, rand, locks);
+  const dataClause = resolveField('dataClause', motionDataClauses, rand, locks);
 
-  const countryLabel = country.item.label.toLowerCase();
   const deliverableLabel = deliverable.item.label;
+  const countryLabel = country.item.label.toLowerCase();
 
-  const basic = `${capitalize('animate')} ${article(deliverableLabel)} ${deliverableLabel} about ${countryLabel}.`;
-  const advanced = `${capitalize('animate')} ${article(deliverableLabel)} ${deliverableLabel} about ${countryLabel}'s ${issue.item.label}, ${dataClause.item.label}.`;
+  const basicSegments: PromptSegment[] = [
+    text(`${capitalize('animate')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(' about '),
+    field('country', countryLabel, country.index),
+    text('.'),
+  ];
+
+  const advancedSegments: PromptSegment[] = [
+    text(`${capitalize('animate')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(' about '),
+    field('country', countryLabel, country.index),
+    text("'s "),
+    field('issue', issue.item.label, issue.index),
+    text(', '),
+    field('dataClause', dataClause.item.label, dataClause.index),
+    text('.'),
+  ];
 
   return {
     deliverable: deliverableLabel,
-    basic,
-    advanced,
+    basicSegments,
+    advancedSegments,
     comboKey: `${deliverable.index}-${country.index}-${issue.index}`,
     comboSpaceSize: motionDeliverables.length * countries.length * motionIssues.length,
   };
 }
 
-function buildAnimationPrompt(rand: RandomFn): RecipeResult {
-  const dimension = pick(animationDimensions, rand);
-  const colourTrait = pick(animationColourTraits, rand);
-  const [animal, targetAnimal] = pickDistinctPair(animationSubjects, rand);
-  const action = pick(animationActions, rand);
-  const setting = pick(animationSettings, rand);
+function buildAnimationPrompt(rand: RandomFn, locks: FieldLocks): RecipeResult {
+  const dimension = resolveField('dimension', animationDimensions, rand, locks);
+  const colourTrait = resolveField('colourTrait', animationColourTraits, rand, locks);
+  const animal = resolveField('animal', animationSubjects, rand, locks);
+  const action = resolveField('action', animationActions, rand, locks);
+  const [, targetAnimal] = resolveDistinctPair(['animal', 'targetAnimal'], animationSubjects, rand, {
+    ...locks,
+    animal: animal.index,
+  });
+  const setting = resolveField('setting', animationSettings, rand, locks);
 
   const deliverableLabel = `${dimension.item.label} ${colourTrait.item.label} ${animal.item.label}`;
-  const actionPhrase = fillTemplate(action.item.label, {
-    article: article(targetAnimal.item.label),
-    target: targetAnimal.item.label,
-  });
+  const targetArticle = article(targetAnimal.item.label);
 
-  const basic = `${capitalize('animate')} ${article(deliverableLabel)} ${deliverableLabel} ${actionPhrase}.`;
-  const advanced = `${capitalize('animate')} ${article(deliverableLabel)} ${deliverableLabel} ${actionPhrase} ${setting.item.label}.`;
+  const basicSegments: PromptSegment[] = [
+    text(`${capitalize('animate')} ${article(deliverableLabel)} `),
+    field('dimension', dimension.item.label, dimension.index),
+    text(' '),
+    field('colourTrait', colourTrait.item.label, colourTrait.index),
+    text(' '),
+    field('animal', animal.item.label, animal.index),
+    text(' '),
+    field('action', action.item.label, action.index),
+    text(` ${targetArticle} `),
+    field('targetAnimal', targetAnimal.item.label, targetAnimal.index),
+    text('.'),
+  ];
+
+  const advancedSegments: PromptSegment[] = [
+    ...basicSegments.slice(0, -1),
+    text(' '),
+    field('setting', setting.item.label, setting.index),
+    text('.'),
+  ];
 
   return {
     deliverable: deliverableLabel,
-    basic,
-    advanced,
+    basicSegments,
+    advancedSegments,
     comboKey: `${dimension.index}-${colourTrait.index}-${animal.index}-${action.index}-${targetAnimal.index}`,
     comboSpaceSize:
       animationDimensions.length *
@@ -187,48 +300,87 @@ function buildAnimationPrompt(rand: RandomFn): RecipeResult {
   };
 }
 
-function buildIllustrationPrompt(rand: RandomFn): RecipeResult {
-  const deliverable = pick(illustrationDeliverables, rand);
-  const theme = pick(illustrationThemes, rand);
-  const behaviour = pick(illustrationBehaviourClauses, rand);
+function buildIllustrationPrompt(rand: RandomFn, locks: FieldLocks): RecipeResult {
+  const deliverable = resolveField('deliverable', illustrationDeliverables, rand, locks);
+  const theme = resolveField('theme', illustrationThemes, rand, locks);
+  const behaviour = resolveField('behaviour', illustrationBehaviourClauses, rand, locks);
 
   const deliverableLabel = deliverable.item.label;
   const themeLabel = theme.item.label;
 
-  const basic = `${capitalize('create')} ${article(deliverableLabel)} ${deliverableLabel} about ${themeLabel}.`;
-  const advanced = `${capitalize('create')} ${article(deliverableLabel)} ${deliverableLabel} about ${themeLabel} ${behaviour.item.label}.`;
+  const basicSegments: PromptSegment[] = [
+    text(`${capitalize('create')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(' about '),
+    field('theme', themeLabel, theme.index),
+    text('.'),
+  ];
+
+  const advancedSegments: PromptSegment[] = [
+    text(`${capitalize('create')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(' about '),
+    field('theme', themeLabel, theme.index),
+    text(' '),
+    field('behaviour', behaviour.item.label, behaviour.index),
+    text('.'),
+  ];
 
   return {
     deliverable: deliverableLabel,
-    basic,
-    advanced,
+    basicSegments,
+    advancedSegments,
     comboKey: `${deliverable.index}-${theme.index}-${behaviour.index}`,
     comboSpaceSize: illustrationDeliverables.length * illustrationThemes.length * illustrationBehaviourClauses.length,
   };
 }
 
-function buildConceptualPrompt(rand: RandomFn): RecipeResult {
-  const deliverable = pick(conceptualDeliverables, rand);
-  const archetype = pick(conceptualArchetypes, rand);
-  const [buildTraitForArchetype, buildTraitForSentence] = pickDistinctPair(conceptualBuildTraits, rand);
-  const hairTrait = pick(conceptualHairTraits, rand);
+function buildConceptualPrompt(rand: RandomFn, locks: FieldLocks): RecipeResult {
+  const deliverable = resolveField('deliverable', conceptualDeliverables, rand, locks);
+  const archetype = resolveField('archetype', conceptualArchetypes, rand, locks);
+  const [buildTraitForArchetype, buildTraitForSentence] = resolveDistinctPair(
+    ['buildTraitForArchetype', 'buildTraitForSentence'],
+    conceptualBuildTraits,
+    rand,
+    locks
+  );
+  const hairTrait = resolveField('hairTrait', conceptualHairTraits, rand, locks);
 
   const deliverableLabel = deliverable.item.label;
   const archetypeLabel = archetype.item.label;
 
-  const basic = `${capitalize('design')} ${article(deliverableLabel)} ${deliverableLabel} for ${article(archetypeLabel)} ${archetypeLabel}.`;
-  const advanced = `${capitalize('design')} ${article(deliverableLabel)} ${deliverableLabel} for ${article(buildTraitForArchetype.item.label)} ${buildTraitForArchetype.item.label} ${archetypeLabel} that is ${buildTraitForSentence.item.label} of build and has ${hairTrait.item.label}.`;
+  const basicSegments: PromptSegment[] = [
+    text(`${capitalize('design')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(` for ${article(archetypeLabel)} `),
+    field('archetype', archetypeLabel, archetype.index),
+    text('.'),
+  ];
+
+  const advancedSegments: PromptSegment[] = [
+    text(`${capitalize('design')} ${article(deliverableLabel)} `),
+    field('deliverable', deliverableLabel, deliverable.index),
+    text(` for ${article(buildTraitForArchetype.item.label)} `),
+    field('buildTraitForArchetype', buildTraitForArchetype.item.label, buildTraitForArchetype.index),
+    text(' '),
+    field('archetype', archetypeLabel, archetype.index),
+    text(' that is '),
+    field('buildTraitForSentence', buildTraitForSentence.item.label, buildTraitForSentence.index),
+    text(' of build and has '),
+    field('hairTrait', hairTrait.item.label, hairTrait.index),
+    text('.'),
+  ];
 
   return {
     deliverable: deliverableLabel,
-    basic,
-    advanced,
+    basicSegments,
+    advancedSegments,
     comboKey: `${deliverable.index}-${archetype.index}-${hairTrait.index}`,
     comboSpaceSize: conceptualDeliverables.length * conceptualArchetypes.length * conceptualHairTraits.length,
   };
 }
 
-export const recipes: Readonly<Record<Industry, (rand: RandomFn) => RecipeResult>> = {
+export const recipes: Readonly<Record<Industry, (rand: RandomFn, locks: FieldLocks) => RecipeResult>> = {
   [Industry.Branding]: buildBrandingPrompt,
   [Industry.Graphic]: buildGraphicPrompt,
   [Industry.Editorial]: buildEditorialPrompt,
@@ -248,4 +400,40 @@ export const deliverableLabelsByIndustry: Readonly<Record<Industry, readonly str
   [Industry.Animation]: [],
   [Industry.Illustration]: illustrationDeliverables.map((option) => option.label),
   [Industry.Conceptual]: conceptualDeliverables.map((option) => option.label),
+};
+
+/** The lockable field keys each industry's recipe exposes, per mode — must mirror the field() calls above */
+export const lockableFieldKeysByMode: Readonly<Record<Industry, { basic: readonly string[]; advanced: readonly string[] }>> = {
+  [Industry.Branding]: {
+    basic: ['deliverable', 'businessType'],
+    advanced: ['style', 'deliverable', 'businessType', 'city', 'businessName', 'applicationClause', 'colour', 'audience'],
+  },
+  [Industry.Graphic]: {
+    basic: ['deliverable', 'businessType'],
+    advanced: ['style', 'deliverable', 'businessType', 'colour', 'motif', 'audience'],
+  },
+  [Industry.Editorial]: {
+    basic: ['deliverable', 'businessType'],
+    advanced: ['deliverable', 'businessType', 'businessName', 'focus'],
+  },
+  [Industry.UI]: {
+    basic: ['deliverable', 'businessType'],
+    advanced: ['style', 'deliverable', 'businessType', 'purpose'],
+  },
+  [Industry.Motion]: {
+    basic: ['deliverable', 'country'],
+    advanced: ['deliverable', 'country', 'issue', 'dataClause'],
+  },
+  [Industry.Animation]: {
+    basic: ['dimension', 'colourTrait', 'animal', 'action', 'targetAnimal'],
+    advanced: ['dimension', 'colourTrait', 'animal', 'action', 'targetAnimal', 'setting'],
+  },
+  [Industry.Illustration]: {
+    basic: ['deliverable', 'theme'],
+    advanced: ['deliverable', 'theme', 'behaviour'],
+  },
+  [Industry.Conceptual]: {
+    basic: ['deliverable', 'archetype'],
+    advanced: ['deliverable', 'buildTraitForArchetype', 'archetype', 'buildTraitForSentence', 'hairTrait'],
+  },
 };
