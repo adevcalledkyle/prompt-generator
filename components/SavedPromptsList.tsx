@@ -30,7 +30,7 @@ export default function SavedPromptsList() {
             <p className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">{saved.prompt}</p>
           </div>
           <div className="flex shrink-0 items-center gap-1">
-            <SpeedDrawTimer promptText={saved.prompt} />
+            <SpeedDrawTimer promptText={saved.prompt} industry={saved.industry} />
             <button
               type="button"
               onClick={() => removeSaved(saved.id)}

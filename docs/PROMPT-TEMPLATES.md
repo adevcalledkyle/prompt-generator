@@ -247,3 +247,35 @@ task: correct timer modal functionality so that on modal close timer is reset ba
 
 Accepted Criteria: 
 - close of timer modal should reset inputs back to first open prompt value requesting time and alert on/off
+
+## FEAT-006: Adding draw history
+### v1.0 — 2026-06-21
+
+**Prompt:**
+TASK: Introduce new page view containing creating logs from when timer was started & successfully completed
+
+Deliverables:
+- New page containing the logs of datetime for when timer was completed successfully with what prompt it was and what industry it belonged to
+- New Navbar topHeading (should contain wordmark (Catalyst) on left of bar and on right should contain pages saved, history)
+
+Accepted Criteria: 
+- updation for start timer functionality to create a log of the datetime, industry, prompt, time duration and on end of timer trigger this date to be added into preserved history to be stored as a logged attempt
+- Navbar should be position absolute top with z-index: 10
+- navbar text menu items should have a blend mode so always visible if items scroll beneath
+- navbar background colour should be same as page background but have a blur effect on it so items scrolling over get blurred
+- new page for history view should contain logs order by datetime with most recent being at the top. 
+- in new page for history view prior to logs occouring there should be the date occoured for logs occouring on that date as a h4 in the format of day+, + month + date/number + ending sound number e.g. 24th/1st/3rd
+- in new page for history view logs should contain a div with outline and rounded corners. Inside it should contain on the left industry & the prompt. On the right it should contain the timer period e.g. 15min
+
+
+**Output quality:** 8/10
+**Correctness:** 
+**Next iteraton**Refinement to each combination element to improve future prompts required. Also consideration for creating expansion to basic/advanced with custom where when industry is selected can go through and scope your prompt generator yourself and save a custom combination. e.g. if working through a poster series then need poster and need same output fields changing e.g. client, target audience, colour for series. Also need to consider variation generation e.g. graphic design -> poster generate 25/50/75/100 variants and lock them. Also add filtering to saved by industry and quantity saved. Also should add draw/timer history for practice.
+**Constraint adherence:** 
+**Pattern consistency:** N/A (first feature)
+**Edit effort:** ~5% ()
+**Action:** 
+task: on page for history view logging the timer period if less than minute should show seconds 
+
+Accepted Criteria: 
+- 15 second timer should be should 15 sec in history view page 

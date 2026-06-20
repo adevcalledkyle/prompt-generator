@@ -140,7 +140,11 @@ export default function PromptGenerator() {
               <p className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                 {industryLabel(result.industry)}
               </p>
-              <SpeedDrawTimer promptText={result.output} onRequestNextPrompt={generateAndReturn} />
+              <SpeedDrawTimer
+                promptText={result.output}
+                industry={result.industry}
+                onRequestNextPrompt={generateAndReturn}
+              />
             </div>
             <div className="mt-2">
               <PromptOutput
@@ -156,7 +160,7 @@ export default function PromptGenerator() {
               Pick an industry and click Generate to get a creative brief. Each highlighted word can be locked
               so it survives the next regeneration.
             </p>
-            <SpeedDrawTimer promptText={null} />
+            <SpeedDrawTimer promptText={null} industry={null} />
           </div>
         )}
       </div>

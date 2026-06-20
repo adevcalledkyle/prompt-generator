@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useCountdownTimer } from '@/hooks/useCountdownTimer';
+import { useHistoryLogs } from '@/hooks/useHistoryLogs';
 import { playAlertTone, startRepeatingAlert } from '@/lib/timer/alert';
+import type { Industry } from '@/lib/types';
+import type { HistoryLog } from '@/lib/storage/history-logs';
 import TimerIcon from '../icons/TimerIcon';
 import TimerSetupView from './TimerSetupView';
 import TimerActiveView from './TimerActiveView';
@@ -16,6 +19,7 @@ const PRE_COUNTDOWN_STEP_MS = 1000;
 
 interface SpeedDrawTimerProps {
   readonly promptText: string | null;
+  readonly industry: Industry | null;
   /** Returns the new prompt's text, or null if blocked (e.g. every field locked) — omit on contexts with no generator to draw from (e.g. a saved-prompt timer). */
   readonly onRequestNextPrompt?: () => string | null;
 }
@@ -24,7 +28,7 @@ function clampDuration(totalSeconds: number): number {
   return Math.max(MIN_DURATION_SECONDS, totalSeconds);
 }
 
-export default function SpeedDrawTimer({ promptText, onRequestNextPrompt }: SpeedDrawTimerProps) {
+export default function SpeedDrawTimer({ promptText, industry, onRequestNextPrompt }: SpeedDrawTimerProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [durationSeconds, setDurationSeconds] = useState(DEFAULT_DURATION_SECONDS);
@@ -32,6 +36,20 @@ export default function SpeedDrawTimer({ promptText, onRequestNextPrompt }: Spee
   const [preCountdown, setPreCountdown] = useState<number | null>(null);
 
   const timer = useCountdownTimer();
+  const { addLog } = useHistoryLogs();
+  // Captures the session being timed when it starts; committed to history only if it completes
+  // (an abandoned/reset session never gets logged).
+  const pendingLogRef = useRef<Omit<HistoryLog, 'id'> | null>(null);
+
+  // Logging the pending session here (rather than inside handleStart/handleNext) keeps it in
+  // one place regardless of which path started the timer, and fires exactly once per completion.
+  useEffect(() => {
+    if (timer.status !== 'completed' || !pendingLogRef.current) {
+      return;
+    }
+    addLog({ id: crypto.randomUUID(), ...pendingLogRef.current });
+    pendingLogRef.current = null;
+  }, [timer.status, addLog]);
 
   // Completion alarm keeps sounding until the user acknowledges it (End task / Next),
   // both of which move `status` away from "completed" and stop this via cleanup.
@@ -53,6 +71,7 @@ export default function SpeedDrawTimer({ promptText, onRequestNextPrompt }: Spee
     const timeoutId = setTimeout(() => {
       if (preCountdown <= 1) {
         setPreCountdown(null);
+        capturePendingSession();
         timer.start(durationSeconds * 1000);
       } else {
         setPreCountdown(preCountdown - 1);
@@ -72,6 +91,7 @@ export default function SpeedDrawTimer({ promptText, onRequestNextPrompt }: Spee
   /** Closing (via × or "End task") is a hard reset — duration, alert, and the timer itself all return to their first-open defaults, so reopening always starts fresh and has to be retriggered. */
   function closeAndResetToDefaults(): void {
     timer.reset();
+    pendingLogRef.current = null;
     setPreCountdown(null);
     setHasStarted(false);
     setDurationSeconds(DEFAULT_DURATION_SECONDS);
@@ -79,8 +99,23 @@ export default function SpeedDrawTimer({ promptText, onRequestNextPrompt }: Spee
     setIsModalOpen(false);
   }
 
+  /** Snapshots the session about to be timed so it can be logged on completion — promptText/industry are read fresh, not from a stale closure, since this runs at the moment each countdown actually starts. */
+  function capturePendingSession(): void {
+    if (!promptText || !industry) {
+      pendingLogRef.current = null;
+      return;
+    }
+    pendingLogRef.current = {
+      industry,
+      prompt: promptText,
+      durationSeconds,
+      datetime: new Date().toISOString(),
+    };
+  }
+
   function handleStart(): void {
     setHasStarted(true);
+    capturePendingSession();
     timer.start(durationSeconds * 1000);
   }
 
