@@ -279,3 +279,24 @@ task: on page for history view logging the timer period if less than minute shou
 
 Accepted Criteria: 
 - 15 second timer should be should 15 sec in history view page 
+
+## FEAT-007: Creating github readme
+### v1.0 — 2026-06-21
+
+**Prompt:**
+TASK: Update the readme for github
+
+Accepted Criteria: 
+- include the features
+- include the techstack
+- provide a list of the industry/profession
+- provide an example list of basic prompts belonging to each industry/profession
+- provide an example list of advanced prompts belonging to each industry/profession
+
+**Output quality:** 8/10
+**Correctness:** 
+**Next iteraton**Refinement to each combination element to improve future prompts required. Also consideration for creating expansion to basic/advanced with custom where when industry is selected can go through and scope your prompt generator yourself and save a custom combination. e.g. if working through a poster series then need poster and need same output fields changing e.g. client, target audience, colour for series. Also need to consider variation generation e.g. graphic design -> poster generate 25/50/75/100 variants and lock them. Also add filtering to saved by industry and quantity saved. Also should add draw/timer history for practice.
+**Constraint adherence:** 
+**Pattern consistency:** N/A (first feature)
+**Edit effort:** ~5% ()
+**Action:** 
