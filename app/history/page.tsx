@@ -1,5 +1,10 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import HistoryList from '@/components/HistoryList';
+
+export const metadata: Metadata = {
+  title: 'Prompt History',
+};
 
 export default function HistoryPage() {
   return (

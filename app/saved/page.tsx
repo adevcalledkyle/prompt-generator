@@ -1,5 +1,10 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import SavedPromptsList from '@/components/SavedPromptsList';
+
+export const metadata: Metadata = {
+  title: 'Saved Prompts',
+};
 
 export default function SavedPromptsPage() {
   return (
