@@ -45,7 +45,8 @@ or warming up before client work
   building speed under deadline pressure
 
 ## MVP Sitemap
-- Home (generator — the entire product)
+- Home (generator)
+- Saved (flat list of localStorage-saved prompts — no collections yet)
 
 ## MVP Features
 **1. Generate a prompt**
@@ -62,9 +63,16 @@ Given a user selects a subservice (e.g. Branding → Logo),
 the generated prompt includes only fields scoped to that 
 subservice, and excludes irrelevant fields.
 
+**4. Save a prompt**
+Given a user clicks Save below a generated prompt, the prompt
+(industry, text, generated datetime) is stored in localStorage
+and the button reflects the saved state. Clicking it again
+removes the prompt from storage. Saved prompts are viewable as
+a flat list on a dedicated page.
+
 ## MVP Constraints
 - No auth in v1 — all state is session-only
-- No database in v1 — no persistence layer
+- No backing database in v1 — saved prompts persist to localStorage only
 - No canvas in v1 — text output only
 - Mobile-first & desktop responsive
 - Prompts generated client-side where possible — 
@@ -78,7 +86,7 @@ subservice, and excludes irrelevant fields.
 - Sign In
 - Join (email / google / facebook)
 - Profile
-- Saved (Collections / All Prompts)
+- Saved (Collections)
 - Logged Activity
 - projects
 
@@ -86,7 +94,6 @@ subservice, and excludes irrelevant fields.
 - generate a prompt to create 
 - lock fields of prompt like from generated prior to regenerating new prompt
 - filter prompt fields used to generate with
-- save prompts
 - save prompt to new/existing collection
 - create/view/update/delete collection
 - create/view/update/delete saved prompts
