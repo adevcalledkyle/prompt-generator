@@ -168,7 +168,7 @@ Accepted Criteria:
 
 **Output quality:** 8/10
 **Correctness:** Did what was asked. Used a large capacity of tokens due to rewrites on previous logic and structuring surrounding output. 
-**Next iteraton**Refinement to each combination element to improve future prompts required. Also consideration for creating expansion to basic/advanced with custom where when industry is selected can go through and scope your prompt generator yourself and save a custom combination. e.g. if working through a poster series then need poster and need same output fields changing e.g. client, target audience, colour for series. Also need to consider variation generation e.g. graphic design -> poster generate 25/50/75/100 variants and lock them. 
+**Next iteraton**Refinement to each combination element to improve future prompts required. Also consideration for creating expansion to basic/advanced with custom where when industry is selected can go through and scope your prompt generator yourself and save a custom combination. e.g. if working through a poster series then need poster and need same output fields changing e.g. client, target audience, colour for series. Also need to consider variation generation e.g. graphic design -> poster generate 25/50/75/100 variants and lock them. Also want to add timer to draw. Also add filtering to saved by industry and quantity saved. 
 **Constraint adherence:** 
 **Pattern consistency:** N/A (first feature)
 **Edit effort:** ~10% ()
@@ -185,3 +185,65 @@ Accepted Criteria:
 **Delta from previous:** N/A — first version
 
 ---
+## FEAT-005: Inclusion of timer study
+### v1.0 — 2026-06-20
+
+**Prompt:**
+TASK: Implement a countdown timer to allow user to implement a speed draw period
+
+Deliverables: 
+1. Function that takes time duration and performs countdown
+2. function to pause timer
+3. function to reset timer
+3. function to restart timer
+4. modal view on click on timer that contains the prompt text and sets the time duration in minutes and seconds. It should also contain alert on/off toggle icon to control sound alert on completion. Also close modal button
+5. secondary modal view following timer start that contains the prompt text, time remaining, pause/start button, reset time. Also close modal button
+6. function on timer end to change the view to pulse flash lightly to show completion and also if alert on play light alarm sound
+
+Accepted Criteria: 
+- timer can not be accessed when no prompt is on screen e.g. first arrival
+- timer default value prior to change is 15 minutes
+- timers smallest measurement is 15 seconds 
+- modal opens on timer icon click
+- in saved prompts view page timer is accessible via new icon btn
+- if accessed via saved prompts modal will appear on that page
+- timer should have a accurate time updating as countdowns
+- timer should have a visual progression shown for time remaining in a progress bar
+- if sound on alert should play at end of timer
+- if sound off alert should not play at end of timer
+
+ Tests should validate:
+ - 5 second timer works accurately
+ - timer can be paused
+ - timer can be restarted
+ - timer can be reset
+ - end of timer function triggers to change the view signalling completion
+ - alert on sound function triggers end of timer if on
+
+**Output quality:** 8/10
+**Correctness:** Did what was asked. Had to correct button handling end flow
+**Next iteraton**Refinement to each combination element to improve future prompts required. Also consideration for creating expansion to basic/advanced with custom where when industry is selected can go through and scope your prompt generator yourself and save a custom combination. e.g. if working through a poster series then need poster and need same output fields changing e.g. client, target audience, colour for series. Also need to consider variation generation e.g. graphic design -> poster generate 25/50/75/100 variants and lock them. Also add filtering to saved by industry and quantity saved. Also should add draw/timer history for practice.
+**Constraint adherence:** 
+**Pattern consistency:** N/A (first feature)
+**Edit effort:** ~15% ()
+**Action:** Had to correct button handling end flow. Also add next option for draw
+
+task: correct timer modal functionality so that on timer first open reset button is not avaliable if timer function is not active and in state of pause. Also ensure that on end timer that button options read end task (triggers close and stop of alarm) and next which on trigger triggers a new prompt and starts timer after a 3,2,1 countdown to read. 
+
+
+Deliverables: 
+1. Addition of new function which triggers a new prompt generation from industry in if any filters are active, reset of timer, same alert settings set prior, reset visual progress, count timer updated to new timer duration, 3,2,1 countdown shown prior to 15 second timer beginning 
+
+Accepted Criteria: 
+- change in modal buttons avaliable to only be start button and alert on prior to timer function trigger
+- change in modal buttons when timer function is triggered to only show pause button
+- change in modal buttons when timer function is paused to show start where pause button used to be and reset timer button
+- change in modal buttons following timer end to show end task or next prompt buttton 
+
+
+**Action:** Had to correct close timer handling
+
+task: correct timer modal functionality so that on modal close timer is reset back to initial and has to be retriggered again
+
+Accepted Criteria: 
+- close of timer modal should reset inputs back to first open prompt value requesting time and alert on/off

@@ -19,6 +19,7 @@ import {
 import { useSavedPrompts } from '@/hooks/useSavedPrompts';
 import SavePromptButton from './SavePromptButton';
 import PromptOutput from './PromptOutput';
+import SpeedDrawTimer from './timer/SpeedDrawTimer';
 
 export default function PromptGenerator() {
   const [selection, setSelection] = useState<IndustrySelection>('all');
@@ -35,7 +36,8 @@ export default function PromptGenerator() {
     setSelection(newSelection);
   }
 
-  function handleGenerate(): void {
+  /** Shared by the Generate button and the timer's "Next prompt" action — returns the new output text, or null if blocked. */
+  function generateAndReturn(): string | null {
     const outcome = generatePrompt(
       effectiveSelection(lockState, selection),
       mode,
@@ -45,10 +47,15 @@ export default function PromptGenerator() {
     );
     if (outcome.status === 'blocked') {
       setBlockedMessage(outcome.message);
-      return;
+      return null;
     }
     setBlockedMessage(null);
     setResult(outcome.result);
+    return outcome.result.output;
+  }
+
+  function handleGenerate(): void {
+    generateAndReturn();
   }
 
   function handleToggleFieldLock(key: string, index: number): void {
@@ -129,9 +136,12 @@ export default function PromptGenerator() {
       <div className="min-h-24 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900">
         {result ? (
           <>
-            <p className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-              {industryLabel(result.industry)}
-            </p>
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                {industryLabel(result.industry)}
+              </p>
+              <SpeedDrawTimer promptText={result.output} onRequestNextPrompt={generateAndReturn} />
+            </div>
             <div className="mt-2">
               <PromptOutput
                 segments={result.segments}
@@ -141,10 +151,13 @@ export default function PromptGenerator() {
             </div>
           </>
         ) : (
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Pick an industry and click Generate to get a creative brief. Each highlighted word can be locked
-            so it survives the next regeneration.
-          </p>
+          <div className="flex items-start justify-between gap-3">
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              Pick an industry and click Generate to get a creative brief. Each highlighted word can be locked
+              so it survives the next regeneration.
+            </p>
+            <SpeedDrawTimer promptText={null} />
+          </div>
         )}
       </div>
 

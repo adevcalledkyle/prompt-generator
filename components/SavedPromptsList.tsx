@@ -3,6 +3,7 @@
 import { industryLabel } from '@/lib/seed-data';
 import { useSavedPrompts } from '@/hooks/useSavedPrompts';
 import BookmarkIcon from './icons/BookmarkIcon';
+import SpeedDrawTimer from './timer/SpeedDrawTimer';
 
 export default function SavedPromptsList() {
   const { savedPrompts, removeSaved } = useSavedPrompts();
@@ -28,14 +29,17 @@ export default function SavedPromptsList() {
             </p>
             <p className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">{saved.prompt}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => removeSaved(saved.id)}
-            aria-label="Remove saved prompt"
-            className="shrink-0 rounded-full p-1.5 text-amber-700 hover:bg-amber-100 dark:text-amber-300 dark:hover:bg-amber-900/40"
-          >
-            <BookmarkIcon filled />
-          </button>
+          <div className="flex shrink-0 items-center gap-1">
+            <SpeedDrawTimer promptText={saved.prompt} />
+            <button
+              type="button"
+              onClick={() => removeSaved(saved.id)}
+              aria-label="Remove saved prompt"
+              className="rounded-full p-1.5 text-amber-700 hover:bg-amber-100 dark:text-amber-300 dark:hover:bg-amber-900/40"
+            >
+              <BookmarkIcon filled />
+            </button>
+          </div>
         </li>
       ))}
     </ul>
