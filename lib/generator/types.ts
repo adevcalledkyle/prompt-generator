@@ -1,6 +1,6 @@
 import type { Industry } from '../types';
 
-export type GeneratorMode = 'basic' | 'advanced';
+export type GeneratorMode = 'basic' | 'advanced' | 'custom';
 
 export type IndustrySelection = Industry | 'all';
 

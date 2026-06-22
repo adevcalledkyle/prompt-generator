@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import PromptGenerator from '@/components/PromptGenerator';
 
@@ -16,7 +17,9 @@ export default function Home() {
             View saved prompts
           </Link>
         </div>
-        <PromptGenerator />
+        <Suspense fallback={null}>
+          <PromptGenerator />
+        </Suspense>
       </main>
     </div>
   );

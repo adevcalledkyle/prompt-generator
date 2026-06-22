@@ -1,5 +1,6 @@
 import { Industry } from '../types';
 import { recipes, lockableFieldKeysByMode } from './recipes';
+import { buildCustomSegments } from './custom-recipe';
 import { GenerationHistory } from './history';
 import { segmentsToText } from './segments';
 import type { RandomFn } from './random';
@@ -7,13 +8,15 @@ import type {
   FieldLocks,
   GenerateOutcome,
   GeneratedPromptResult,
-  GeneratorMode,
   IndustrySelection,
   LocksByIndustry,
 } from './types';
 
 const ALL_INDUSTRIES = Object.values(Industry) as readonly Industry[];
 const MAX_UNIQUE_ATTEMPTS = 25;
+
+/** The two modes `generatePrompt` handles — "custom" goes through `generateCustomPrompt` instead */
+type RecipeMode = 'basic' | 'advanced';
 
 function resolveIndustry(selection: IndustrySelection, rand: RandomFn): Industry {
   if (selection === 'all') {
@@ -23,7 +26,7 @@ function resolveIndustry(selection: IndustrySelection, rand: RandomFn): Industry
   return selection;
 }
 
-function isFullyLocked(industry: Industry, mode: GeneratorMode, locks: FieldLocks): boolean {
+function isFullyLocked(industry: Industry, mode: RecipeMode, locks: FieldLocks): boolean {
   const requiredKeys = lockableFieldKeysByMode[industry][mode];
   return requiredKeys.length > 0 && requiredKeys.every((key) => locks[key] !== undefined);
 }
@@ -41,7 +44,7 @@ let nextId = 0;
  */
 export function generatePrompt(
   selection: IndustrySelection,
-  mode: GeneratorMode,
+  mode: RecipeMode,
   history: GenerationHistory,
   rand: RandomFn = Math.random,
   locksByIndustry: LocksByIndustry = {}
@@ -87,8 +90,32 @@ export function generatePrompt(
   return { status: 'ok', result: generated };
 }
 
+/**
+ * Generates a creative brief from a user-built custom formula — only the selected fields
+ * are drawn from, assembled via `buildCustomSegments` in the industry's fixed grammar order.
+ */
+export function generateCustomPrompt(
+  industry: Industry,
+  fieldKeys: readonly string[],
+  rand: RandomFn = Math.random
+): GeneratedPromptResult {
+  const { deliverable, segments } = buildCustomSegments(industry, fieldKeys, rand);
+
+  nextId += 1;
+  return {
+    id: `prompt-${nextId}`,
+    industry,
+    mode: 'custom',
+    deliverable,
+    output: segmentsToText(segments),
+    segments,
+  };
+}
+
 export { GenerationHistory } from './history';
 export { deliverableLabelsByIndustry, lockableFieldKeysByMode } from './recipes';
+export { availableCustomFields } from './custom-recipe';
+export type { CustomFieldOption } from './custom-recipe';
 export {
   SHARED_FIELD_KEYS,
   EMPTY_LOCK_STATE,
@@ -101,6 +128,15 @@ export {
   handleIndustryChange,
 } from './lock-state';
 export type { FieldLockState } from './lock-state';
+export {
+  EMPTY_CUSTOM_FORMULA_STATE,
+  setFormulaIndustry,
+  addFieldKey,
+  removeFieldKey,
+  resetFormula,
+  loadFormula,
+} from './custom-formula-state';
+export type { CustomFormulaState } from './custom-formula-state';
 export type {
   FieldLocks,
   GenerateOutcome,

@@ -304,3 +304,48 @@ Accepted Criteria:
 - ensure on home page meta title reads as catalyst
 - ensure on saved page meta title reads as saved prompts | catalyst
 - ensure on saved page meta title reads as prompt history | catalyst
+
+---
+## FEAT-003: Implement saving
+### v1.0 — 2026-06-20
+
+**Prompt:**
+TASK: Introduce functionality beside basic/advanced for custom where user has control to create custom prompt formula locking down data types that new generation will draw from when selected e.g. Conceptual + Creature design + Habitat + key feature (wings) + colour + size + texture
+
+Deliverables: 
+1. new button with icon (gear) on right of advanced with title 'custom' that outputs a new view allowing combination building of prompt formula by user for data selections belonging to that industry set
+2. new view allowing combination building of prompt formula by user for data selections belonging to that industry set
+3. save button accessible for prompt formula once has 2 or more selections included 
+4. reset prompt formula button that clears selections
+5. reset prompt formula function that clears selections of prompt formula under custom 
+6. in 'saved page' creation of new nav for changing view between 'saved prompts' and 'saved formula' views
+7. in 'saveed page' addition of new output view for saved prompt formulas viewable when newly created page nav has 'saved formulas' selected
+
+Accepted Criteria: 
+- 'custom' prompt formula creation on home page allows user to refine selectable data types e.g. hair colour
+- 'custom' prompt formula selection regardless of selection order in formula viewable prior to generate should be in order outputted
+- 'custom' prompt formula selection of data type used to generate should have a 'x' close icon on top right that removes from the formula
+- 'custom' prompt formula function has adjustable parameter data for inclusion/removal data types prior to trigger
+- 'custom' prompt formula is savable when 2 data types or selections have been made
+- saved page 'custom prompt formula' rendered is able to be retriggered from saved page which opens home page 'custom' with selected data types of formula viewable + generated output
+- saved page 'custom prompt formula' rendered is able to be deleted from saved page 
+- in saved page when 'custom prompt formula' selection is made and saved is visible should have a message addressing empty state which contains a link that on click opens home page with 'custom' for prompt formula creation view selected 
+- in saved page when 'custom prompt formula' selection is made and saved is visible 'saved prompts formulas' should be outputted in groups under date created like 'saved prompts' sorted by most recent first
+- in saved page when 'custom prompt formula' selection is made and saved is visible 'saved prompts formulas' should be outputted for each formula saved with the industry (top left), prompt formula (left) with each data type contained in the formula having a border surrounding with rounded edges and 3px padding, action buttons (right centered) containing regenerate btn (first) & delete btn (second)
+- 'custom' prompt formula selection regardless of selection order made should obey grammar correct output when generated
+- on selection of basic / advanced after prompt formula created in 'custom' it should remain unless reset
+
+ Tests should validate:
+ - on selection of basic / advanced after prompt formula created in custom it should remain unless reset
+ - 'custom' prompt formula generates output without being saved is able to be executed consecutively (3 times) and same formula will be saved
+ - saved prompt formula is able to be reloaded
+ - saved prompt formula is able to be deleted
+ - saved prompt formula is able to edited and resaved
+
+**Output quality:** 8/10
+**Correctness:** Did what was asked. Had to modify agent.md for storage. 
+**Next iteraton**Refinement to each combination element to improve future prompts required. Also need to consider variation generation e.g. graphic design -> poster generate 25/50/75/100 variants and lock them. Also add filtering to saved by industry and quantity saved. 
+**Constraint adherence:** 
+**Pattern consistency:** N/A (first feature)
+**Edit effort:** ~0% ()
+**Action:** Works on selection of industry however need to consider allowing selection and locking of field e.g. deliverable-> business card and expansion of fields present under industry as currently the scope generate with is limited and unpolished

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import SavedPromptsList from '@/components/SavedPromptsList';
+import SavedPageTabs from '@/components/SavedPageTabs';
 
 export const metadata: Metadata = {
   title: 'Saved Prompts',
@@ -18,7 +18,7 @@ export default function SavedPromptsPage() {
             Back to generator
           </Link>
         </div>
-        <SavedPromptsList />
+        <SavedPageTabs />
       </main>
     </div>
   );

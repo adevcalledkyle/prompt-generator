@@ -1,5 +1,5 @@
 import type { HistoryLog } from '../storage/history-logs';
-import { dateGroupKey, formatDateHeading } from './format';
+import { groupByDate } from '../shared/group-by-date';
 
 export interface HistoryLogGroup {
   readonly key: string;
@@ -9,22 +9,9 @@ export interface HistoryLogGroup {
 
 /** Sorts logs newest-first, then buckets consecutive same-day logs under one heading */
 export function groupLogsByDate(logs: readonly HistoryLog[]): readonly HistoryLogGroup[] {
-  const sorted = [...logs].sort((a, b) => b.datetime.localeCompare(a.datetime));
-
-  const logsByKey = new Map<string, HistoryLog[]>();
-  for (const log of sorted) {
-    const key = dateGroupKey(log.datetime);
-    const existing = logsByKey.get(key);
-    if (existing) {
-      existing.push(log);
-    } else {
-      logsByKey.set(key, [log]);
-    }
-  }
-
-  return Array.from(logsByKey.entries()).map(([key, groupLogs]) => ({
-    key,
-    heading: formatDateHeading(groupLogs[0].datetime),
-    logs: groupLogs,
+  return groupByDate(logs, (log) => log.datetime).map((group) => ({
+    key: group.key,
+    heading: group.heading,
+    logs: group.items,
   }));
 }
