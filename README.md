@@ -35,25 +35,6 @@ blank-canvas paralysis and get straight into a 5–20 minute practice draw.
 - [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) — unit/component tests
 - ESLint
 
-## Getting Started
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) to see the generator.
-
-Other scripts:
-
-```bash
-npm run build   # production build
-npm run start   # serve the production build
-npm run lint    # lint
-npm test        # run tests once
-npm run test:watch
-```
-
 ## Industries / Professions
 
 - Branding
@@ -92,3 +73,8 @@ npm run test:watch
 | Animation | Animate a 2D ginger cat running from a beagle on a farm. |
 | Illustration | Create a children's book about elephants attempting to be quiet and step carefully in a china shop. |
 | Conceptual | Design a sword for a fat pirate that is tall of build and has blonde hair. |
+
+##Status 
+MVP operational and deployed in low fidelity. Design is in construction for Responsive High Fidelity.
+
+Source-available for review and contribution; not licensed for reuse or redistribution.
